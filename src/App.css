@@ -1,0 +1,681 @@
+/* ============================================================
+   Paradise Nursery — design tokens
+   ============================================================ */
+:root {
+  --canopy: #16302A;
+  --canopy-2: #1E3F35;
+  --canopy-3: #234A3D;
+  --moss: #4C7A5D;
+  --moss-light: #6B9A7C;
+  --sage: #C3D9B8;
+  --clay: #C97B4A;
+  --clay-dark: #A9602F;
+  --linen: #F7F3EA;
+  --linen-2: #EFE9DA;
+  --ink: #1C2620;
+  --ink-soft: #4B5951;
+  --cream: #F3EFE3;
+  --cream-soft: #D8E4D0;
+
+  --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 32px;
+  --shadow-card: 0 12px 30px -12px rgba(22, 48, 42, 0.35);
+}
+
+.app {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--linen);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 0.9rem;
+}
+
+/* ============================================================
+   Navbar
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
+  background: var(--canopy);
+  border-bottom: 1px solid rgba(243, 239, 227, 0.08);
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.navbar__leaf {
+  font-size: 1.4rem;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.navbar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--cream-soft);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-s);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar__link:hover {
+  background: rgba(243, 239, 227, 0.08);
+  color: var(--cream);
+}
+
+.navbar__link.is-active {
+  background: var(--canopy-3);
+  color: var(--cream);
+}
+
+.navbar__cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--clay);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Hero (Landing)
+   ============================================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(120% 140% at 15% 0%, var(--canopy-3) 0%, var(--canopy) 55%, #0E1F1A 100%);
+  padding: clamp(4rem, 12vw, 8rem) clamp(1.5rem, 6vw, 5rem) clamp(5rem, 10vw, 7rem);
+  color: var(--cream);
+}
+
+.hero__leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__leaf {
+  position: absolute;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  opacity: 0.35;
+  animation: drift 9s ease-in-out infinite;
+}
+
+.hero__leaf--1 { top: 12%; left: 8%; animation-delay: 0s; }
+.hero__leaf--2 { top: 62%; left: 4%; font-size: clamp(2rem, 4vw, 3rem); animation-delay: 2.5s; }
+.hero__leaf--3 { top: 22%; right: 10%; animation-delay: 5s; }
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-18px) rotate(4deg); }
+}
+
+.hero__content {
+  position: relative;
+  max-width: 640px;
+}
+
+.hero__heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.04;
+  margin: 0 0 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.hero__subheading {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--cream-soft);
+  max-width: 46ch;
+  margin: 0 0 2.2rem;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--radius-s);
+  padding: 0.85rem 1.6rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--clay);
+  color: var(--cream);
+  box-shadow: 0 10px 22px -10px rgba(201, 123, 74, 0.65);
+}
+
+.btn--primary:hover {
+  background: var(--clay-dark);
+}
+
+.btn--large {
+  padding: 1rem 2.1rem;
+  font-size: 1.02rem;
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--canopy);
+  border: 1.5px solid var(--moss);
+}
+
+.btn--secondary:hover {
+  background: var(--sage);
+}
+
+.btn--add {
+  background: var(--canopy);
+  color: var(--cream);
+  padding: 0.6rem 1.15rem;
+  font-size: 0.85rem;
+}
+
+.btn--add:hover:not(:disabled) {
+  background: var(--moss);
+}
+
+.btn--added {
+  background: var(--sage);
+  color: var(--canopy);
+  cursor: default;
+}
+
+.btn--delete {
+  background: transparent;
+  color: var(--clay-dark);
+  border: 1.5px solid rgba(201, 123, 74, 0.4);
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn--delete:hover {
+  background: rgba(201, 123, 74, 0.1);
+}
+
+/* ============================================================
+   About Us
+   ============================================================ */
+.about-us {
+  position: relative;
+  background: var(--linen);
+  padding: clamp(4rem, 8vw, 6.5rem) clamp(1.5rem, 6vw, 5rem);
+}
+
+.about-us__inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.about-us__heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.15;
+  margin: 0 0 2.4rem;
+  color: var(--canopy);
+}
+
+.about-us__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.about-us__lead {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.about-us__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  border-left: 2px solid var(--sage);
+  padding-left: 1.6rem;
+}
+
+.about-us__fact-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--clay);
+  line-height: 1;
+}
+
+.about-us__fact-label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .about-us__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Product List
+   ============================================================ */
+.product-list {
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 6vw, 5rem) 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-list__intro {
+  max-width: 640px;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.product-list__heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  margin: 0 0 0.7rem;
+  color: var(--canopy);
+}
+
+.product-list__subheading {
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.category {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.category__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px dashed var(--moss-light);
+}
+
+.category__icon {
+  font-size: 1.8rem;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sage);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.category__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--canopy);
+}
+
+.category__tagline {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2.2rem 1.6rem;
+}
+
+.plant-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--linen-2);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+  padding-top: 2.6rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -14px rgba(22, 48, 42, 0.4);
+}
+
+.plant-card__pot {
+  position: absolute;
+  top: -1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.plant-card__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 3px solid #fff;
+  box-shadow: 0 8px 18px -8px rgba(22, 48, 42, 0.45);
+  font-size: 1.9rem;
+}
+
+.plant-card__body {
+  padding: 0.6rem 1.4rem 1.5rem;
+  text-align: center;
+}
+
+.plant-card__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+  color: var(--canopy);
+}
+
+.plant-card__description {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0 0 1.2rem;
+  min-height: 2.7em;
+}
+
+.plant-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.plant-card__cost {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--clay-dark);
+  font-size: 0.98rem;
+}
+
+/* ============================================================
+   Cart
+   ============================================================ */
+.cart {
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 6vw, 5rem) 6rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cart__intro {
+  margin-bottom: 2.2rem;
+}
+
+.cart__heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  margin: 0;
+  color: var(--canopy);
+}
+
+.cart__items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+
+.cart-card {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto auto auto;
+  align-items: center;
+  gap: 1.2rem;
+  background: #fff;
+  border: 1px solid var(--linen-2);
+  border-radius: var(--radius-m);
+  padding: 1rem 1.3rem;
+  box-shadow: var(--shadow-card);
+}
+
+.cart-card__thumb {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.cart-card__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 0.2rem;
+  color: var(--canopy);
+}
+
+.cart-card__unit-cost {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.cart-card__quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--linen);
+  border-radius: 999px;
+  padding: 0.3rem 0.5rem;
+}
+
+.qty-btn {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--canopy);
+  color: var(--cream);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.qty-btn:hover {
+  background: var(--moss);
+}
+
+.qty-value {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+.cart-card__subtotal {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--canopy);
+  min-width: 4.5rem;
+  text-align: right;
+}
+
+.cart__summary {
+  border-top: 1px dashed var(--moss-light);
+  padding-top: 1.6rem;
+}
+
+.cart__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--canopy);
+  margin-bottom: 1.5rem;
+}
+
+.cart__total-amount {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.6rem;
+  color: var(--clay-dark);
+}
+
+.cart__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cart--empty {
+  text-align: center;
+  padding-top: clamp(5rem, 12vw, 8rem);
+}
+
+.cart__empty-icon {
+  font-size: 3.2rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.cart__empty-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.9rem;
+  color: var(--canopy);
+  margin: 0 0 0.6rem;
+}
+
+.cart__empty-text {
+  color: var(--ink-soft);
+  margin: 0 0 1.8rem;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 1.6rem 1rem;
+  background: var(--canopy);
+  color: var(--cream-soft);
+  font-size: 0.82rem;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 640px) {
+  .navbar__links {
+    gap: 0.1rem;
+  }
+
+  .navbar__link span:not(.navbar__cart-badge) {
+    display: none;
+  }
+
+  .cart-card {
+    grid-template-columns: 3rem 1fr;
+    grid-template-areas:
+      "thumb details"
+      "qty qty"
+      "subtotal delete";
+    row-gap: 0.8rem;
+  }
+
+  .cart-card__thumb { grid-area: thumb; width: 3rem; height: 3rem; font-size: 1.4rem; }
+  .cart-card__details { grid-area: details; }
+  .cart-card__quantity { grid-area: qty; justify-self: start; }
+  .cart-card__subtotal { grid-area: subtotal; text-align: left; }
+  .btn--delete { grid-area: delete; justify-self: end; }
+
+  .cart__actions {
+    justify-content: stretch;
+  }
+
+  .cart__actions .btn {
+    flex: 1;
+  }
+}
