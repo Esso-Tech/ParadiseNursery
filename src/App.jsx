@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import AboutUs from './AboutUs';
 import ProductList from './ProductList';
 import CartItem from './CartItem';
+import { clearCart } from './CartSlice';
 import './App.css';
 
 function App() {
   const [view, setView] = useState('landing'); // 'landing' | 'products' | 'cart'
   const [checkedOut, setCheckedOut] = useState(false);
+  const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart.items);
   const totalItemCount = cartItems.reduce((count, item) => count + item.quantity, 0);
 
@@ -17,6 +19,7 @@ function App() {
   };
 
   const handleCheckout = () => {
+    dispatch(clearCart());
     setCheckedOut(true);
   };
 
